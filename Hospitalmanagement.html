@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Hospital Management</title>
+    
+    <style>
+        /* General Body & Font Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Hide all pages by default */
+        .page {
+            display: none;
+        }
+
+        /* Show the active page */
+        .page.active {
+            display: block;
+        }
+
+        /* Authentication Page Styles */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .auth-form {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .auth-form h2 {
+            margin-bottom: 25px;
+            color: #007bff;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Important for padding */
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        /* Small button style */
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #dc3545;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: #28a745;
+            margin-top: 10px;
+        }
+
+        .switch-form {
+            margin-top: 20px;
+        }
+
+        .switch-form a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+        }
+
+        #user-greeting {
+            margin-right: 20px;
+        }
+
+        .dashboard-main {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .widget {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .widget h3 {
+            margin-top: 0;
+            color: #007bff;
+            border-bottom: 2px solid #f4f7f6;
+            padding-bottom: 10px;
+        }
+
+        #patient-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        #patient-table th, #patient-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #patient-table th {
+            background-color: #f8f9fa;
+        }
+
+        #patient-table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-form">
+                <h2>Hospital Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                    <p id="error-message" class="error"></p>
+                </form>
+                <p class="switch-form">Don't have an account? <a onclick="showPage('signup-page')">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="signup-page" class="page">
+        <div class="auth-container">
+            <div class="auth-form">
+                <h2>Create Account</h2>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <button type="submit" class="btn">Sign Up</button>
+                    <p id="success-message" class="success"></p>
+                </form>
+                <p class="switch-form">Already have an account? <a onclick="showPage('login-page')">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="page">
+        <header class="dashboard-header">
+            <h1>Hospital Dashboard</h1>
+            <div>
+                <span id="user-greeting"></span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+        <main class="dashboard-main">
+            <div class="widget">
+                <h3>Add New Patient</h3>
+                <form id="add-patient-form">
+                    <div class="form-group">
+                        <label for="patient-name">Patient Name</label>
+                        <input type="text" id="patient-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patient-age">Age</label>
+                        <input type="number" id="patient-age" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patient-illness">Illness</label>
+                        <input type="text" id="patient-illness" required>
+                    </div>
+                    <button type="submit" class="btn">Add Patient</button>
+                </form>
+            </div>
+            <div class="widget">
+                <h3>Patient List</h3>
+                <table id="patient-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Illness</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patient-list">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const addPatientForm = document.getElementById('add-patient-form');
+            const logoutBtn = document.getElementById('logout-btn');
+            const patientList = document.getElementById('patient-list');
+            const errorMessage = document.getElementById('error-message');
+            const successMessage = document.getElementById('success-message');
+
+            // App State
+            let patients = JSON.parse(localStorage.getItem('patients')) || [];
+
+            // === PAGE NAVIGATION ===
+            window.showPage = (pageId) => {
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                document.getElementById(pageId).classList.add('active');
+
+                // Clear forms and messages on page switch
+                if (pageId === 'login-page') {
+                    signupForm.reset();
+                    successMessage.textContent = '';
+                } else if (pageId === 'signup-page') {
+                    loginForm.reset();
+                    errorMessage.textContent = '';
+                }
+            };
+
+            // === AUTHENTICATION LOGIC ===
+            
+            // Handle Sign Up
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                
+                successMessage.textContent = ''; // Clear previous message
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const userExists = users.some(user => user.email === email);
+
+                if (userExists) {
+                    successMessage.textContent = 'An account with this email already exists.';
+                    successMessage.style.color = '#dc3545'; // Use danger color for error
+                    return;
+                }
+
+                users.push({ name, email, password });
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                successMessage.textContent = 'Account created successfully! Please login.';
+                successMessage.style.color = '#28a745'; // Set success color
+                signupForm.reset();
+                setTimeout(() => {
+                    successMessage.textContent = '';
+                    showPage('login-page');
+                }, 2000);
+            });
+
+            // Handle Login
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                errorMessage.textContent = ''; // Clear previous message
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    sessionStorage.setItem('loggedInUser', JSON.stringify(user));
+                    initializeDashboard();
+                } else {
+                    errorMessage.textContent = 'Invalid email or password.';
+                }
+            });
+
+            // Handle Logout
+            logoutBtn.addEventListener('click', () => {
+                sessionStorage.removeItem('loggedInUser');
+                showPage('login-page');
+            });
+
+
+            // === DASHBOARD LOGIC ===
+            
+            // Render patients in the table
+            const renderPatients = () => {
+                patientList.innerHTML = ''; // Clear existing list
+                if (patients.length === 0) {
+                    patientList.innerHTML = '<tr><td colspan="4" style="text-align: center;">No patients found.</td></tr>';
+                    return;
+                }
+
+                patients.forEach((patient, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${patient.name}</td>
+                        <td>${patient.age}</td>
+                        <td>${patient.illness}</td>
+                        <td><button class="btn btn-danger btn-sm" onclick="deletePatient(${index})">Delete</button></td>
+                    `;
+                    patientList.appendChild(row);
+                });
+            };
+
+            // Add a new patient
+            addPatientForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newPatient = {
+                    name: document.getElementById('patient-name').value,
+                    age: document.getElementById('patient-age').value,
+                    illness: document.getElementById('patient-illness').value,
+                };
+
+                patients.push(newPatient);
+                localStorage.setItem('patients', JSON.stringify(patients));
+                renderPatients();
+                addPatientForm.reset();
+            });
+
+            // Delete a patient
+            window.deletePatient = (index) => {
+                patients.splice(index, 1);
+                localStorage.setItem('patients', JSON.stringify(patients));
+                renderPatients();
+            };
+
+            // Initialize the dashboard page
+            const initializeDashboard = () => {
+                const user = JSON.parse(sessionStorage.getItem('loggedInUser'));
+                document.getElementById('user-greeting').textContent = `Welcome, ${user.name}!`;
+                renderPatients();
+                showPage('dashboard-page');
+            };
+
+            // === INITIAL APP LOAD ===
+            const checkLoginStatus = () => {
+                if (sessionStorage.getItem('loggedInUser')) {
+                    initializeDashboard();
+                } else {
+                    showPage('login-page');
+                }
+            };
+
+            checkLoginStatus(); // Run on initial load
+        });
+    </script>
+</body>
+</html>
